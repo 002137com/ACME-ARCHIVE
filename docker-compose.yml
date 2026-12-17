@@ -1,0 +1,10 @@
+services:
+  acme-archive:
+    image: acme-archive:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: acme-archive
+    ports:
+      - "${HOST_PORT:-5000}:5000"
+    restart: unless-stopped
